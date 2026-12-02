@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jeux du TP2 GE · Paroi d'une étuve</title>
-<meta name="description" content="Cinq jeux pour manipuler le TP2 du Cycle d'Ingénieur Génie Énergétique (Introduction aux méthodes numériques, FSTM, UH2C), paroi d'une étuve : Jacobi, Gauss-Seidel, SOR, raffinement du maillage, ω optimal, critère d'arrêt, chasse aux bugs, calculés en direct par le code du TP.">
+<meta name="description" content="Six jeux pour manipuler le TP2 du Cycle d'Ingénieur Génie Énergétique (Introduction aux méthodes numériques, FSTM, UH2C), paroi d'une étuve : Jacobi, Gauss-Seidel, SOR, raffinement du maillage, ω optimal et son évolution avec le maillage, critère d'arrêt, chasse aux bugs, calculés en direct par le code du TP.">
 <style>
 :root{
   --bg:#F4F6FB; --surface:#FFFFFF; --surface-2:#EEF2F9; --ink:#15213B; --ink-2:#4B5875; --line:#DCE3EE;
@@ -214,9 +214,9 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
     <div class="ariane"><a href="https://github.com/JANANE-ALLAH/JANANE-ALLAH/blob/main/cours/methodes-numeriques-ge.md">Introduction aux méthodes numériques · Cycle GE</a> › Module 03 · Systèmes linéaires itératifs › <a href="#">Jeux du TP2</a></div>
     <div class="ligne">
       <h1>🎮 Le TP2 GE en jeux : la paroi d'une étuve</h1>
-      <div class="total" id="total" aria-live="polite">★ 0 / 15</div>
+      <div class="total" id="total" aria-live="polite">★ 0 / 18</div>
     </div>
-    <p>Une paroi d'étuve de 0,50 m (λ = 1 W/(m·K)), à 100 °C côté étuve et 0 °C dehors, A T = b tridiagonal : cinq jeux pour faire la course entre Jacobi, Gauss-Seidel et SOR, raffiner le maillage, traquer le ω optimal et se méfier de l'incrément.</p>
+    <p>Une paroi d'étuve de 0,50 m (λ = 1 W/(m·K)), à 100 °C côté étuve et 0 °C dehors, A T = b tridiagonal : six jeux pour faire la course entre Jacobi, Gauss-Seidel et SOR, raffiner le maillage, traquer le ω optimal, voir ω* évoluer avec le maillage et se méfier de l'incrément.</p>
     <div class="autres">Cycle d'Ingénieur Génie Énergétique · 1<sup>re</sup> année · autres jeux GE : <a href="../tp1-ge/">TP1 GE · réseau thermique</a> · <a href="../tp3-ge/">TP3 GE · boucle de chauffage</a></div>
   </div>
 </header>
@@ -323,6 +323,35 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
     </div>
   </div>
   <div id="j5-fin" class="panneau" hidden></div>
+</section>
+
+<!-- JEU 6 : omega* et le maillage -->
+<section id="jeu-6" class="vue" hidden>
+  <div class="jeu-entete">
+    <div><a class="retour" href="#">← Tous les jeux</a><h2>📐 ω* et le maillage</h2><p class="sous">On raffine la paroi : le pas h = 0,50 m/(n + 1) diminue. Que devient le meilleur ω de SOR ?</p></div>
+    <div class="compteurs"><span class="compteur" id="j6-compte">Missions : 0 / 5</span></div>
+  </div>
+  <div class="deux">
+    <div class="panneau">
+      <div class="groupe-titre" style="margin-top:0">Itérations de SOR en fonction de <span class="nb">ω</span> · <span class="nb">n = <span id="j6-nt">4</span></span></div>
+      <div class="graphe" id="j6-vallee"><canvas aria-label="Nombre d'itérations de SOR en fonction de omega"></canvas></div>
+      <div class="legende"><span><i style="background:var(--violet)"></i>vos essais</span><span><i style="background:var(--gold)"></i>courbe complète et ω* (après 3 essais à ce maillage)</span><span><i style="background:var(--green)"></i>Gauss-Seidel (ω = 1)</span></div>
+      <div class="groupe-titre"><span class="nb">ω*</span> en fonction du maillage</div>
+      <div class="graphe" id="j6-loi"><canvas aria-label="omega optimal en fonction du nombre de noeuds"></canvas></div>
+      <div class="legende"><span><i style="background:var(--violet)"></i>ω* = 2/(1 + sin(π/(n + 1)))</span><span><i style="background:var(--orange)"></i>≈ 2 − 2π/(n + 1) = 2 − 2πh/e</span><span><i style="background:var(--red)"></i>ω = 2</span></div>
+      <div class="stats" id="j6-stats"></div>
+    </div>
+    <div>
+      <div class="panneau mission" id="j6-mission"></div>
+      <div class="panneau" style="margin-top:16px">
+        <div class="groupe-titre" style="margin-top:0">Nombre de nœuds internes <span class="nb">n</span></div>
+        <div class="segment" id="j6-n"><button data-v="4">4</button><button data-v="9">9</button><button data-v="19">19</button><button data-v="49">49</button><button data-v="99">99</button></div>
+        <div class="reglage" style="margin-top:14px"><label for="j6-w">Facteur de relaxation ω <span id="j6-wv">1,00</span></label><input type="range" id="j6-w" min="1" max="1.99" step="0.01" value="1"></div>
+        <div class="actions" style="margin-top:4px"><button class="btn sec petit" id="j6-moins">− 0,01</button><button class="btn sec petit" id="j6-plus">+ 0,01</button><button class="btn" id="j6-go">▶ Lancer SOR</button></div>
+        <p class="aide" id="j6-etat" style="margin:8px 0 0">Choisissez n et ω, puis lancez SOR (tolérance 1e−8, départ T = 0).</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -627,6 +656,7 @@ const FICHES = [
   { id: "jeu-3", emoji: "🎯", fond: "linear-gradient(135deg,#2E7D32,#58B35E)", titre: "La chasse au ω*", notion: "Choisissez ω, battez Gauss-Seidel, trouvez le creux de la courbe et vérifiez la formule de Young.", puces: ["Manip. 3", "SOR · ω optimal", "≈ 4 min"] },
   { id: "jeu-4", emoji: "📏", fond: "linear-gradient(135deg,#C1121F,#F46D43)", titre: "Incrément ou erreur ?", notion: "L'arrêt se fait sur l'incrément : pariez sur l'erreur réelle, et découvrez le facteur ρ/(1 − ρ).", puces: ["Synthèse", "critère d'arrêt", "≈ 3 min"] },
   { id: "jeu-5", emoji: "🕵️", fond: "linear-gradient(135deg,#E67E22,#F5B041)", titre: "Détective du code", notion: "Un Jacobi trop rapide, un SOR qui explose, une étuve à l'envers… huit affaires tirées du TP2 GE.", puces: ["Manip. 1 à 3", "diagnostic", "≈ 5 min"] },
+  { id: "jeu-6", emoji: "📐", fond: "linear-gradient(135deg,#00796B,#26A69A)", titre: "ω* et le maillage", notion: "Raffinez la paroi de n = 4 à 99 : le meilleur ω de SOR monte vers 2, la vallée se resserre, et l'ancien ω ne vaut plus rien.", puces: ["Manip. 2 et 3", "SOR · maillage", "≈ 6 min"] },
 ];
 
 /* ---------- JEU 1 : Jacobi contre Gauss-Seidel ---------- */
@@ -841,7 +871,91 @@ const jeu5 = moteurDetective({ id: "jeu-5", p: "j5",
     ];
   } });
 
-const JEUX = { "jeu-1": jeu1, "jeu-2": jeu2, "jeu-3": jeu3, "jeu-4": jeu4, "jeu-5": jeu5 };
+/* ---------- JEU 6 : omega* et le maillage ---------- */
+const jeu6 = (() => {
+  const NS = [4, 9, 19, 49, 99], E = { n: 4, w: 1, essais: [], vus: new Set(), demarre: false }, CK = {}, COURBE = {}, L = Math.log10;
+  let MM;
+  // nombre reel d'iterations de SOR (omega = 1 : Gauss-Seidel), tolerance 1e-8, depart x = 0
+  const k = (n, w) => { const c = n + ":" + w.toFixed(4); return CK[c] !== undefined ? CK[c] : (CK[c] = TP2.iterer(TP2.paroi(n), "sor", w, TOL, 200000).k); };
+  const kOpt = n => k(n, TP2.omegaOpt(n)), kGS = n => k(n, 1);
+  const courbe = n => COURBE[n] || (COURBE[n] = Array.from({ length: 100 }, (_, q) => [1 + q / 100, L(k(n, 1 + q / 100))]));
+  const essaisN = n => E.essais.filter(e => e.n === n);
+  const meilleur = n => essaisN(n).reduce((a, e) => !a || e.k < a.k ? e : a, null);
+  const essai = (n, w) => E.essais.some(e => e.n === n && Math.abs(e.w - w) < 0.005);
+  const nombre = v => v.toLocaleString("fr-FR");
+  const pas = n => { const h = 50 / (n + 1), t = (v, u) => (Math.abs(v - Math.round(v)) < 1e-9 ? virgule(v, 0) : virgule(v, 1)) + u; return h >= 1 ? t(h, " cm") : t(h * 10, " mm"); };
+  function dessiner() {
+    const n = E.n, wo = TP2.omegaOpt(n), es = essaisN(n), montre = es.length >= 3, kg = kGS(n), ko = kOpt(n);
+    $("#j6-nt").textContent = n; $("#j6-w").value = E.w; $("#j6-wv").textContent = virgule(E.w, 2);
+    const cb = montre ? courbe(n) : [];
+    const ya = L(ko) - 0.25, yb = Math.max(L(kg), ...es.map(e => L(e.k)), ...cb.map(p => p[1])) + 0.15, yt = [];
+    for (let p = Math.floor(ya); p <= Math.ceil(yb); p++) [1, 2, 5].forEach(m => { const v = m * Math.pow(10, p); if (L(v) >= ya && L(v) <= yb) yt.push([L(v), nombre(v)]); });
+    tracer($("#j6-vallee"), { hauteur: 230, x: [1, 2], y: [ya, yb], xl: "ω", yl: "itérations", xt: [1, 1.2, 1.4, 1.6, 1.8, 2].map(v => [v, virgule(v, 1)]), yt,
+      horiz: [{ y: L(kg), c: css("--green"), tir: [4, 3] }], vert: montre ? [{ x: wo, c: css("--gold"), tir: [6, 4] }] : [],
+      series: montre ? [{ pts: cb, c: css("--gold"), l: 1.6, a: 0.85 }] : [],
+      points: es.map(e => ({ x: e.w, y: L(e.k), c: e.k <= ko + 2 ? css("--gold") : css("--violet"), r: 5 })),
+      textes: montre ? [{ t: "ω* = " + virgule(wo, 4), x: wo, y: yb, dx: wo > 1.6 ? -6 : 6, dy: 10, c: css("--gold"), gras: true, align: wo > 1.6 ? "right" : "left" }] : [] });
+    const tout = E.vus.size >= 5, young = [], appro = [];
+    if (tout) for (let t = L(5); t <= L(110) + 1e-9; t += 0.01) { const m = Math.pow(10, t); young.push([t, 2 / (1 + Math.sin(Math.PI / m))]); if (m >= 8) appro.push([t, 2 - 2 * Math.PI / m]); }
+    tracer($("#j6-loi"), { hauteur: 200, x: [L(4), L(110)], y: [1, 2.1], xl: "nœuds internes n (échelle log)", yl: "ω*", xt: NS.map(m => [L(m + 1), String(m)]), yt: [1, 1.25, 1.5, 1.75, 2].map(v => [v, virgule(v, 2)]),
+      horiz: [{ y: 2, c: css("--red"), tir: [5, 4] }, { y: 1, c: css("--green"), tir: [4, 3] }],
+      series: tout ? [{ pts: young, c: css("--violet"), l: 1.8 }, { pts: appro, c: css("--orange"), l: 1.5, tir: [5, 4] }] : [],
+      points: NS.filter(m => E.vus.has(m) && essaisN(m).length >= 3).map(m => ({ x: L(m + 1), y: TP2.omegaOpt(m), c: css("--violet"), r: 5 })).concat([{ x: L(n + 1), y: montre ? wo : 1.05, c: css("--violet"), r: 8, anneau: true }]),
+      textes: [{ t: "ω = 2 : SOR diverge", x: L(4), y: 2, dx: 6, dy: -9, c: css("--red"), gras: true }] });
+    $("#j6-stats").innerHTML = [["n", String(n)], ["pas h", pas(n)], ["ρ_J = cos(π/(n+1))", virgule(TP2.rhoJ(n), 5)], ["ω* (Young)", montre ? virgule(wo, 4) : "? (3 essais)"], ["SOR à ω*", montre ? nombre(ko) : "?"], ["Gauss-Seidel", nombre(kg)]]
+      .map(([l, v]) => '<div class="stat"><div class="l">' + l + '</div><div class="v">' + v + "</div></div>").join("");
+  }
+  function calculer() {
+    E.vus.add(E.n); segment($("#j6-n"), E.n, v => { E.n = +v; calculer(); });
+    dessiner(); if (MM) MM.verifier();
+  }
+  function lancer() {
+    const n = E.n, w = E.w; $("#j6-go").disabled = true; $("#j6-etat").textContent = "⏳ SOR en cours…";
+    setTimeout(() => {
+      const kk = k(n, w); E.essais.push({ n, w, k: kk }); const reste = 3 - essaisN(n).length;
+      $("#j6-etat").innerHTML = "n = " + n + ", ω = " + virgule(w, 2) + " : <b>" + nombre(kk) + " itérations</b> (Gauss-Seidel : " + nombre(kGS(n)) + ")" + (reste > 0 ? " · courbe complète après " + reste + " essai" + (reste > 1 ? "s" : "") + " de plus à ce maillage" : "");
+      $("#j6-go").disabled = false; calculer();
+    }, 30);
+  }
+  const missions = [
+    { titre: "Où va l'optimum ?", pari: { q: "On raffine la paroi : n passe de 4 (h = 10 cm) à 9 (h = 5 cm). Le meilleur ω de SOR…", o: ["diminue et se rapproche de 1 (Gauss-Seidel)", "ne bouge pas : il ne dépend que du matériau", "augmente et se rapproche de 2"], bon: () => TP2.omegaOpt(9) > TP2.omegaOpt(4) + 0.01 ? 2 : TP2.omegaOpt(9) < TP2.omegaOpt(4) - 0.01 ? 0 : 1 },
+      consigne: () => "Réglez <b>n = 9</b>, puis cherchez à tâtons un ω qui converge en <b>au plus " + (kOpt(9) + 2) + " itérations</b> (Gauss-Seidel : " + kGS(9) + ").",
+      suivi: () => { const b = meilleur(9); return b ? "Meilleur essai à n = 9 : " + nombre(b.k) + " itérations avec ω = " + virgule(b.w, 2) : "Aucun essai à n = 9 pour l'instant."; },
+      ok: () => essaisN(9).some(e => e.k <= kOpt(9) + 2),
+      bravo: () => "À n = 9, ρ_J = cos(π/10) = " + virgule(TP2.rhoJ(9), 4) + " et la formule de Young donne ω* = " + virgule(TP2.omegaOpt(9), 4) + " (" + kOpt(9) + " itérations), contre ω* = " + virgule(TP2.omegaOpt(4), 4) + " à n = 4. Le creux de la vallée s'est déplacé <b>vers la droite</b> : plus le maillage est fin, plus ρ_J est proche de 1 et plus il faut sur-relaxer." },
+    { titre: "Le vieux ω sur le maillage fin", pari: { q: "À n = 99 (h = 5 mm), on garde ω = 1,26, l'optimum de n = 4. Par rapport à SOR bien réglé, il faut…", o: ["à peu près autant d'itérations", "environ 3 fois plus d'itérations", "environ 30 fois plus d'itérations"], bon: () => { const r = k(99, 1.26) / kOpt(99); return r < 1.5 ? 0 : r < 8 ? 1 : 2; } },
+      consigne: "Passez à <b>n = 99</b> et lancez SOR avec <b>ω = 1,26</b>.",
+      ok: () => essai(99, 1.26),
+      bravo: () => "ω = 1,26 : <b>" + nombre(k(99, 1.26)) + " itérations</b>, contre " + kOpt(99) + " avec ω* = " + virgule(TP2.omegaOpt(99), 4) + " (et " + nombre(kGS(99)) + " pour Gauss-Seidel). Un ω réglé sur le maillage grossier ne sert presque plus à rien sur le maillage fin : <b>ω* se recalcule à chaque maillage</b>." },
+    { titre: "La loi ω* ≈ 2 − 2πh/e", consigne: "Visitez les <b>cinq maillages</b> (n = 4, 9, 19, 49, 99) et regardez le second graphique.",
+      suivi: () => "Maillages vus : " + E.vus.size + " / 5", ok: () => E.vus.size >= 5,
+      avantQuiz: () => "Distance de ω* à 2, comparée à 2π/(n + 1) = 2πh/e (l'approximation devient exacte quand le maillage s'affine) :<br>" + NS.map(m => "n = " + m + " (h = " + pas(m) + ") : ω* = " + virgule(TP2.omegaOpt(m), 4) + " · 2 − ω* = " + virgule(2 - TP2.omegaOpt(m), 4) + " · 2π/(n + 1) = " + virgule(2 * Math.PI / (m + 1), 4)).join("<br>"),
+      quiz: { q: "Pour une paroi découpée en n = 999 nœuds (h = 0,5 mm), ω* vaut environ…", o: [["1,994", 1], ["1,94", 0], ["1,26", 0], ["2,5", 0]],
+        expl: () => "ω* = 2/(1 + sin(π/1000)) = " + virgule(TP2.omegaOpt(999), 4) + ". Comme sin(πh/e) ≈ πh/e, ω* ≈ 2 − 2πh/e : diviser h par 2 divise par 2 la distance de ω* à 2. ω* s'approche de 2 sans jamais l'atteindre : pour ω ≥ 2, SOR diverge." } },
+    { titre: "Une vallée de plus en plus étroite", pari: { q: "À n = 99, on se trompe de 0,02 en dessous : ω = 1,92 au lieu de ω* ≈ 1,94. Le nombre d'itérations…", o: ["change à peine (moins de 10 %)", "double environ", "est multiplié par 10"], bon: () => { const r = k(99, 1.92) / kOpt(99); return r < 1.1 ? 0 : r < 4 ? 1 : 2; } },
+      consigne: "À <b>n = 99</b>, lancez SOR avec <b>ω = 1,92</b>, puis avec <b>ω = 1,96</b>.",
+      suivi: () => "ω = 1,92 : " + (essai(99, 1.92) ? "✔" : "à faire") + " · ω = 1,96 : " + (essai(99, 1.96) ? "✔" : "à faire"),
+      ok: () => essai(99, 1.92) && essai(99, 1.96),
+      bravo: () => "n = 99 : ω = 1,92 → " + k(99, 1.92) + " itérations ; ω* = " + virgule(TP2.omegaOpt(99), 4) + " → " + kOpt(99) + " ; ω = 1,96 → " + k(99, 1.96) + ". À n = 4, la même erreur de 0,02 ne coûtait que " + k(4, TP2.omegaOpt(4) - 0.02) + " itérations au lieu de " + kOpt(4) + ". Sur maillage fin, la vallée est <b>étroite et dissymétrique</b> : calculez ω* avec la formule de Young plutôt qu'à tâtons, et en cas de doute surestimez-le légèrement." },
+    { titre: "Synthèse : un maillage très fin", consigne: "Question de synthèse 2 de l'énoncé.", ok: () => true,
+      quiz: { q: "Pour un maillage très fin (n = 1000), pourquoi faut-il SOR avec un ω proche de ω* plutôt que Gauss-Seidel ?", o: [["Gauss-Seidel demande un nombre d'itérations qui croît comme n², SOR bien réglé seulement comme n ; et un ω mal réglé perd l'essentiel de ce gain", 1], ["Gauss-Seidel diverge quand n est grand", 0], ["SOR donne une température plus précise que Gauss-Seidel", 0], ["ω* tend vers 1 quand n augmente, donc SOR redevient Gauss-Seidel", 0]],
+        expl: () => "De n = 9 à n = 99 (un pas h dix fois plus petit), Gauss-Seidel passe de " + kGS(9) + " à " + nombre(kGS(99)) + " itérations (× " + virgule(kGS(99) / kGS(9), 0) + "), SOR à ω* de " + kOpt(9) + " à " + kOpt(99) + " (× " + virgule(kOpt(99) / kOpt(9), 1) + "). En prolongeant ces lois jusqu'à n = 1000 : ≈ " + virgule(kGS(99) * Math.pow(1001 / 100, 2) / 1e6, 1) + " million d'itérations pour Gauss-Seidel, contre ≈ " + nombre(Math.round(kOpt(99) * 1001 / 100 / 100) * 100) + " pour SOR à ω* = " + virgule(TP2.omegaOpt(1000), 4) + "." } },
+  ];
+  return { ouvrir: () => {
+    if (!E.demarre) {
+      E.demarre = true;
+      MM = moteurMissions({ zone: $("#j6-mission"), compteur: $("#j6-compte"), jeu: "jeu-6", missions, recalculer: calculer, etoiles: n => n >= 5 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0 });
+      const regler = v => { E.w = Math.max(1, Math.min(1.99, +(+v).toFixed(2))); $("#j6-w").value = E.w; $("#j6-wv").textContent = virgule(E.w, 2); };
+      $("#j6-w").addEventListener("input", e => regler(e.target.value));
+      $("#j6-moins").addEventListener("click", () => regler(E.w - 0.01)); $("#j6-plus").addEventListener("click", () => regler(E.w + 0.01));
+      $("#j6-go").addEventListener("click", lancer);
+      addEventListener("resize", () => { if (!$("#jeu-6").hidden) dessiner(); });
+      MM.entrer(0);
+    } else { calculer(); MM.afficher(); }
+  } };
+})();
+
+const JEUX = { "jeu-1": jeu1, "jeu-2": jeu2, "jeu-3": jeu3, "jeu-4": jeu4, "jeu-5": jeu5, "jeu-6": jeu6 };
 (function () {
   const S = TP2.paroi(4), k = m => TP2.iterer(S, m, m === "sor" ? TP2.omegaOpt(4) : 1, TOL, 2000).k;
   $("#verif-base").textContent = "n = 4, tolérance 1e−8 : Jacobi " + k("jacobi") + ", Gauss-Seidel " + k("gs") + ", SOR optimal " + k("sor") + " itérations (ω* = " + virgule(TP2.omegaOpt(4), 4) + "), T = (" + Array.from(TP2.direct(S), v => virgule(v, 0)).join(", ") + ") °C, densité de flux q = " + virgule((100 - TP2.direct(S)[0]) / 0.1, 0) + " W/m² dans chaque tranche";
