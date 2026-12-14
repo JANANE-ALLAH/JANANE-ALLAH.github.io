@@ -216,6 +216,16 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 .oscillo canvas{display:block;width:100%;border-radius:12px}
 .reglage-ligne{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
 .reglage-ligne b{min-width:120px;font-size:14px}
+.avance{margin-top:16px}
+.avance h3{margin:0 0 2px;font-size:18px}
+.avance .segment{margin:8px 0}
+.avance .graphe{margin-top:6px}
+.outils-osc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.outils-osc .btn[aria-pressed="true"]{background:var(--blue);color:#fff}
+.oscillo canvas{touch-action:pan-y}
+.defile{overflow-x:auto}
+.lire:empty{display:none}
+.lire{font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14.5px}
 .saisie{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;width:130px;background:var(--surface);color:var(--ink)}
 </style>
 </head>
@@ -225,7 +235,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
     <div class="ariane"><a href="https://github.com/JANANE-ALLAH/JANANE-ALLAH/blob/main/cours/tp-electricite.md">Travaux pratiques d'électricité</a> › Modules P121 / P221 › <a href="#">Simulations</a></div>
     <div class="ligne">
       <h1>🧪 Les TP d'électricité en simulation</h1>
-      <div class="total" id="total" aria-live="polite">★ 0 / 15</div>
+      <div class="total" id="total" aria-live="polite">★ 0 / 9</div>
     </div>
     <p>Une paillasse virtuelle pour les trois manipulations du manuel : le transformateur, la loi de Faraday et la capacité des sphères. Réglez, mesurez, remplissez les tableaux… avant de passer aux vrais appareils.</p>
     <div class="autres"><a href="https://github.com/JANANE-ALLAH/JANANE-ALLAH/blob/main/cours/tp-electricite.md">⬅ Page du TP</a> · <a href="https://github.com/JANANE-ALLAH/JANANE-ALLAH/blob/main/cours/tp-electricite/Manuel_TP_Electricite_2025_2026.pdf">📥 Manuel de TP (PDF)</a></div>
@@ -255,6 +265,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
       <div class="panneau" style="margin-top:16px"><div class="groupe-titre" style="margin-top:0">Montage</div><div class="segment" id="j1-m"><button data-v="vide">À vide</button><button data-v="charge">En charge</button><button data-v="intensites">Intensités</button><button data-v="pertes">Pertes à vide</button><button data-v="rendement">Rendement</button></div><div class="reglage" style="margin-top:14px"><label for="j1-u"><span id="j1-ul">Tension</span> <span id="j1-uv"></span></label><input type="range" id="j1-u" min="0" max="13" step="0.01" value="2"></div><div class="actions" style="margin-top:0"><button class="btn sec petit" id="j1-moins">−</button><button class="btn sec petit" id="j1-plus">+</button><button class="btn" id="j1-rel">📋 Relever la mesure</button><button class="btn sec petit" id="j1-eff">🗑</button></div><p class="aide" id="j1-aide" style="margin:8px 0 0"></p></div>
     </div>
   </div>
+  <div class="panneau avance" id="j1-avance"></div>
 </section>
 
 <!-- JEU 2 : La loi de Faraday -->
@@ -264,12 +275,13 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
     <div class="compteurs"><span class="compteur" id="j2-compte">Missions : 0 / 5</span></div>
   </div>
   <div class="deux">
-    <div class="panneau"><div class="banc" id="j2-schema"></div><div class="oscillo" id="j2-osc"><canvas aria-label="Écran de l'oscilloscope"></canvas></div><div class="afficheurs" id="j2-aff"></div></div>
+    <div class="panneau"><div class="banc" id="j2-schema"></div><div class="oscillo" id="j2-osc"><canvas aria-label="Écran de l'oscilloscope"></canvas></div><div class="outils-osc" id="j2-outils"></div><div class="afficheurs" id="j2-aff"></div></div>
     <div>
       <div class="panneau mission" id="j2-mission"></div>
       <div class="panneau" style="margin-top:16px"><div class="groupe-titre" style="margin-top:0">Montage</div><div class="segment" id="j2-m"><button data-v="a">(a) résonance LC</button><button data-v="b">(b) R en bas</button><button data-v="c">(c) bobine en bas</button></div><div id="j2-cap"><div class="groupe-titre">Condensateur <span class="nb">C</span></div><div class="segment" id="j2-C"><button data-v="1e-7">0,1 µF</button><button data-v="2.2e-7">0,22 µF</button><button data-v="4.7e-7">0,47 µF</button><button data-v="0.000001">1 µF</button></div></div><div class="reglage" style="margin-top:14px"><label for="j2-f">Fréquence du générateur <span id="j2-fv"></span></label><input type="range" id="j2-f" min="0" max="1000" step="1" value="500"></div><div class="actions" style="margin-top:0"><button class="btn sec petit" id="j2-fm">− 1 Hz</button><button class="btn sec petit" id="j2-fp">+ 1 Hz</button><button class="btn sec petit" id="j2-fm10">− 10 %</button><button class="btn sec petit" id="j2-fp10">+ 10 %</button></div><div class="reglage" style="margin-top:10px"><label for="j2-A">Amplitude du générateur <span id="j2-Av"></span></label><input type="range" id="j2-A" min="0.5" max="10" step="0.5" value="5"></div><div class="groupe-titre">Oscilloscope</div><div class="reglage-ligne"><b>Voie 1 <span id="j2-v1"></span></b><button class="btn sec petit" id="j2-v1m">−</button><button class="btn sec petit" id="j2-v1p">+</button></div><div class="reglage-ligne"><b>Voie 2 <span id="j2-v2"></span></b><button class="btn sec petit" id="j2-v2m">−</button><button class="btn sec petit" id="j2-v2p">+</button><button class="btn sec petit" id="j2-auto">AUTO</button></div></div>
     </div>
   </div>
+  <div class="panneau avance" id="j2-avance"></div>
 </section>
 
 <!-- JEU 3 : Les sphères conductrices -->
@@ -285,6 +297,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
       <div class="panneau" style="margin-top:16px"><div class="groupe-titre" style="margin-top:0">Objet mesuré</div><div class="segment" id="j3-o"><button data-v="s2">sphère 2 cm</button><button data-v="s4">sphère 4 cm</button><button data-v="s12">sphère 12 cm</button><button data-v="cs">condensateur sphérique</button></div><div class="reglage" style="margin-top:14px"><label for="j3-U">Tension de charge U <span id="j3-Uv"></span></label><input type="range" id="j3-U" min="0.5" max="4" step="0.5" value="1"></div><div class="groupe-titre">Protocole</div><div class="actions" style="margin-top:0"><button class="btn" id="j3-ch">⚡ 1. Charger (contact 10 à 15 s)</button><button class="btn" id="j3-me">📏 2. Éloigner et mesurer</button><button class="btn sec" id="j3-ra">🔄 3. Décharger et remettre à zéro</button><button class="btn sec petit" id="j3-eff">🗑</button></div><div id="j3-msg" aria-live="polite"></div></div>
     </div>
   </div>
+  <div class="panneau avance" id="j3-avance"></div>
 </section>
 
 </main>
@@ -296,6 +309,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 
 <noscript><p class="enveloppe">Ces jeux ont besoin de JavaScript.</p></noscript>
 <script src="noyau.js"></script>
+<script src="plus.js"></script>
 <script>window.CLE_JEUX = "tp-electricite-simulations-v1";</script>
 <script>
 "use strict";
@@ -317,7 +331,18 @@ function el(tag, attrs, ...enfants) {
   enfants.forEach(x => e.append(x));
   return e;
 }
-const css = nom => getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
+const CSSV = new Map();   // les couleurs du theme sont lues une fois (videes au changement clair / sombre)
+const css = nom => { let v = CSSV.get(nom); if (v === undefined) CSSV.set(nom, v = getComputedStyle(document.documentElement).getPropertyValue(nom).trim()); return v; };
+// regroupe les evenements rapproches (curseurs) : un seul dessin par image affichee
+// (la minuterie prend le relais si le navigateur suspend les animations : onglet ou fenetre masques)
+const planifier = fn => { let attente = false; return () => { if (attente) return; attente = true; let fait = false;
+  const dessiner = () => { if (fait) return; fait = true; attente = false; fn(); }; requestAnimationFrame(dessiner); setTimeout(dessiner, 100); }; };
+// ajuste la taille d'un canvas (nettete haute resolution) sans le reallouer a chaque dessin
+function toile(cv, W, H) {
+  const dpr = window.devicePixelRatio || 1, w = Math.round(W * dpr), h = Math.round(H * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.height = H + "px"; }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); return ctx;
+}
 
 // Affichage des nombres a la maniere de MATLAB (format short / short e)
 function expo(v) { return v.toExponential(4).replace(/e([+-])(\d)$/, "e$10$2"); }
@@ -399,10 +424,9 @@ function graduations(min, max, n) {
 
 /* Traceur de courbes : axes, grille, series, points, droites horizontales et verticales, textes */
 function tracer(cadre, o) {
-  const cv = $("canvas", cadre), W = cadre.clientWidth, H = o.hauteur || Math.max(180, Math.min(260, W * 0.55)), dpr = window.devicePixelRatio || 1;
+  const cv = $("canvas", cadre), W = cadre.clientWidth, H = o.hauteur || Math.max(180, Math.min(260, W * 0.55));
   if (!W) return null;
-  cv.style.height = H + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const ctx = toile(cv, W, H);
   const m = Object.assign({ l: 54, r: 12, t: 12, b: 36 }, o.marges || {}), ink = css("--ink-2"), ligne = css("--line");
   const X = x => m.l + (x - o.x[0]) / (o.x[1] - o.x[0]) * (W - m.l - m.r);
   const Y = y => H - m.b - (y - o.y[0]) / (o.y[1] - o.y[0]) * (H - m.t - m.b);
@@ -440,7 +464,7 @@ function tracer(cadre, o) {
    action, bouton de validation, quiz final, message de reussite.
    ============================================================ */
 function moteurMissions(o) {
-  const E = { m: 0, phase: "consigne", faites: new Set(), paris: {}, essais: 0 }, M = o.missions;
+  const E = { m: 0, phase: "consigne", faites: new Set(), paris: {}, textes: {}, essais: 0 }, M = o.missions;
   const val = f => typeof f === "function" ? f() : f;
   function entrer(m) {
     E.m = m; E.essais = 0;
@@ -449,8 +473,11 @@ function moteurMissions(o) {
     o.recalculer(); afficher();
   }
   function gagner() {
+    const X = M[E.m];
+    E.textes[E.m] = X.bravo ? val(X.bravo) : val(X.quiz.expl);   // fige avec les reglages et releves du moment
     E.faites.add(E.m); const n = E.faites.size;
     noter(o.jeu, o.etoiles(n)); if (o.compteur) o.compteur.textContent = "Missions : " + n + " / " + M.length;
+    if (o.gagne) o.gagne();   // outils debloques par une mission : les rafraichir tout de suite
     if (n === M.length) confettis();
   }
   function verifier() {
@@ -478,9 +505,12 @@ function moteurMissions(o) {
         const bon = X.pari.bon();
         bilan = "<br>" + (E.paris[E.m] === bon ? "🎯 Pronostic juste !" : "Pronostic : " + X.pari.o[E.paris[E.m]] + " · réponse : <b>" + X.pari.o[bon] + "</b>.");
       }
-      h += '<div class="retour-msg ok"><b class="t">✔ Mission accomplie</b>' + (X.bravo ? val(X.bravo) : val(X.quiz.expl)) + bilan + "</div>";
+      h += '<div class="retour-msg ok"><b class="t">✔ Mission accomplie</b>' + E.textes[E.m] + bilan + "</div>";
       h += '<div class="actions">' + (E.m < M.length - 1 ? '<button class="btn" id="mm-suite">Mission suivante →</button>' : '<a class="btn" href="#">🎉 Retour aux jeux</a>') + "</div>";
     }
+    // pendant la consigne, ne pas reecrire un panneau identique (saisie et messages conserves, moins de travail)
+    if (E.phase === "consigne" && z.dataset.vue === h) return;
+    z.dataset.vue = E.phase === "consigne" ? h : "";
     z.innerHTML = h;
     $$(".etapes button", z).forEach(b => b.addEventListener("click", () => entrer(+b.dataset.m)));
     const su = $("#mm-suite", z); if (su) su.addEventListener("click", () => entrer(E.m + 1));
@@ -568,7 +598,13 @@ function routeur() {
   majAccueil(); if (JEUX[id]) JEUX[id].ouvrir();
   window.scrollTo(0, 0);
 }
-function demarrerPage() { addEventListener("hashchange", routeur); routeur(); }
+function demarrerPage() {
+  addEventListener("hashchange", routeur);
+  const redessiner = planifier(() => { const j = JEUX[location.hash.slice(1)]; if (j) j.redessiner(); });
+  addEventListener("resize", redessiner);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { CSSV.clear(); redessiner(); });
+  routeur();
+}
 /* ============================================================
    Simulations du TP d'electricite (transformateur, Faraday, spheres)
    ============================================================ */
@@ -642,7 +678,7 @@ const jeu1 = (() => {
     const affs = { vide: [["V₁", R.V1, "V"], ["V₂", R.V2, "V"]], charge: [["V₁", R.V1, "V"], ["V₂", R.V2, "V"]], intensites: [["I₁", R.I1, "mA"], ["I₂", R.I2, "mA"], ["I₁₀ (secondaire ouvert)", R.I10, "mA"]],
       pertes: [["V", R.V, "V"], ["V₃", R.V3, "V"], ["V₁", R.V1, "V"], ["I₁₀", R.I1, "mA"]], rendement: [["V", R.V, "V"], ["V₃", R.V3, "V"], ["V₁", R.V1, "V"], ["V₂", R.V2, "V"], ["I₁", R.I1, "mA"], ["I₂", R.I2, "mA"]] }[E.m];
     $("#j1-aff").innerHTML = affs.map(([n, l, u]) => lcd(n, l.txt, u, "calibre " + l.cal + " " + u + " · u<sub>B</sub> = " + vg(l.u, l.cal <= 2 ? 4 : 3))).join("");
-    tableau(); courbe(); if (MM) MM.verifier();
+    tableau(); courbe(); PLUS.maj1(E, R); if (MM) MM.verifier();
   }
   function tableau() {
     const L = E.rel[E.m], f = (v, d) => vg(v, d);
@@ -701,24 +737,25 @@ const jeu1 = (() => {
     if (!E.demarre) {
       E.demarre = true;
       MM = moteurMissions({ zone: $("#j1-mission"), compteur: $("#j1-compte"), jeu: "jeu-1", missions, recalculer: calculer, etoiles: n => n >= 5 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0 });
-      const regler = v => { v = Math.max(0, Math.min(13, Math.round(v * 100) / 100)); if (troisV()) E.V = v; else E.V1 = v; calculer(); };
-      $("#j1-u").addEventListener("input", e => regler(+e.target.value));
+      const fixer = v => { v = Math.max(0, Math.min(13, Math.round(v * 100) / 100)); if (troisV()) E.V = v; else E.V1 = v; };
+      const regler = v => { fixer(v); calculer(); }, differe = planifier(calculer);
+      $("#j1-u").addEventListener("input", e => { fixer(+e.target.value); differe(); });
       $("#j1-moins").addEventListener("click", () => regler((troisV() ? E.V : E.V1) - (E.m === "intensites" ? 0.01 : 0.05)));
       $("#j1-plus").addEventListener("click", () => regler((troisV() ? E.V : E.V1) + (E.m === "intensites" ? 0.01 : 0.05)));
       $("#j1-rel").addEventListener("click", () => { E.rel[E.m].push(mesurer(true)); calculer(); });
       $("#j1-eff").addEventListener("click", () => { E.rel[E.m] = []; calculer(); });
-      addEventListener("resize", () => { if (!$("#jeu-1").hidden) courbe(); });
       MM.entrer(0);
     } else { calculer(); MM.afficher(); }
-  } };
+  }, redessiner: () => calculer() };
 })();
 
 /* ---------- SIMULATION 2 : la loi de Faraday ---------- */
 const jeu2 = (() => {
   // bobine inconnue, tiree au hasard a chaque visite : L entre 20 et 50 mH, r entre 4 et 12 ohms
   const BOB = { L: (20 + Math.round(Math.random() * 300) / 10) / 1000, r: 4 + Math.round(Math.random() * 80) / 10 }, Rv = 1e4;
-  const PAS = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
-  const E = { m: "a", C: 1e-6, f: 500, A: 5, v1: 1, v2: 7, saisie: "", f0: {}, demarre: false };
+  const PAS = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
+  const E = { m: "a", C: 1e-6, f: 500, A: 5, v1: 1, v2: 7, saisie: "", f0: {}, f5: 0, demarre: false,
+    xy: false, curseurs: false, math: false, Lmath: "", tc: null, ta: null };
   let MM, D;
   const fmin = 50, fmax = 20000, fVersCurseur = f => Math.round(1000 * Math.log(f / fmin) / Math.log(fmax / fmin)), curseurVersF = c => fmin * Math.pow(fmax / fmin, c / 1000);
   const fmtV = v => v >= 1 ? vg(v, 0) + " V" : vg(v * 1000, 0) + " mV";
@@ -730,26 +767,56 @@ const jeu2 = (() => {
       return { p1, p2, a1: E.A, a2: r.UC, T, tot: 2.5 * T, r };
     }
     const s = ELEC.faraday(BOB.L, BOB.r, Rv, E.A, f, E.m, 2.5, 600);
-    return { p1: s.map(p => [p.t, p.u]), p2: s.map(p => [p.t, p.uac]), a1: E.A, a2: Math.max(...s.map(p => Math.abs(p.uac))), T, tot: 2.5 * T };
+    // au montage (c), l'amplitude utile est celle du palier (milieu), pas le maximum qui contient le terme r i
+    const max = s.reduce((m, p) => Math.max(m, Math.abs(p.uac)), 0), a2 = E.m === "c" ? ELEC.palier(BOB.L, BOB.r, Rv, E.A, f) : max;
+    return { p1: s.map(p => [p.t, p.u]), p2: s.map(p => [p.t, p.uac]), a1: E.A, a2, max2: max, T, tot: 2.5 * T };
   }
+  // echantillon le plus proche a l'instant t (pour les curseurs)
+  const lireA = (pts, t) => pts[Math.max(0, Math.min(pts.length - 1, Math.round(t / D.tot * (pts.length - 1))))][1];
   function oscillo() {
-    const cv = $("#j2-osc canvas"), W = $("#j2-osc").clientWidth, H = Math.round(W * 0.62), dpr = window.devicePixelRatio || 1;
-    cv.style.height = H + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cv = $("#j2-osc canvas"), W = $("#j2-osc").clientWidth, H = Math.round(W * 0.62);
+    if (!W) return;
+    const ctx = toile(cv, W, H);
     ctx.fillStyle = "#0F1A14"; ctx.fillRect(0, 0, W, H);
     const m = 8, gw = W - 2 * m, gh = H - 2 * m - 18, dx = gw / 10, dy = gh / 8;
     ctx.strokeStyle = "rgba(160,220,170,.18)"; ctx.lineWidth = 1; ctx.beginPath();
     for (let i = 0; i <= 10; i++) { ctx.moveTo(m + i * dx, m); ctx.lineTo(m + i * dx, m + gh); }
     for (let j = 0; j <= 8; j++) { ctx.moveTo(m, m + j * dy); ctx.lineTo(m + gw, m + j * dy); }
     ctx.stroke(); ctx.strokeStyle = "rgba(160,220,170,.35)"; ctx.beginPath(); ctx.moveTo(m, m + gh / 2); ctx.lineTo(m + gw, m + gh / 2); ctx.moveTo(m + gw / 2, m); ctx.lineTo(m + gw / 2, m + gh); ctx.stroke();
-    const tdiv = graduations(0, D.tot, 10).length ? D.tot / 10 : D.tot / 10;
-    const trace = (pts, vdiv, col) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath();
-      pts.forEach(([t, v], q) => { const x = m + t / D.tot * gw, y = m + gh / 2 - Math.max(-4.2, Math.min(4.2, v / vdiv)) * dy; q ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); };
-    trace(D.p1, PAS[E.v1], "#F2C94C"); trace(D.p2, PAS[E.v2], "#56CCF2");
+    const borne = d => Math.max(-4.2, Math.min(4.2, d)), Yv = (v, vdiv) => m + gh / 2 - borne(v / vdiv) * dy, Xt = t => m + t / D.tot * gw;
+    const trace = (pts, vdiv, col, tirets) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash(tirets || []); ctx.beginPath();
+      pts.forEach(([t, v], q) => { q ? ctx.lineTo(Xt(t), Yv(v, vdiv)) : ctx.moveTo(Xt(t), Yv(v, vdiv)); }); ctx.stroke(); ctx.setLineDash([]); };
     ctx.font = "12px ui-monospace,Consolas,monospace"; ctx.textBaseline = "bottom";
+    if (E.xy) {                                                        // voie 1 en horizontal, voie 2 en vertical (Lissajous)
+      const calibre = (a, div) => PAS.find(p => a / p <= div) || PAS[PAS.length - 1], vx = calibre(D.a1, 4.8), vy = calibre(D.max2 || D.a2, 3.8);   // calibres automatiques
+      const Xv = v => m + gw / 2 + Math.max(-5.2, Math.min(5.2, v / vx)) * dx;
+      ctx.strokeStyle = "#C9F7A8"; ctx.lineWidth = 2; ctx.beginPath();
+      D.p1.forEach(([, v], q) => { const x = Xv(v), y = Yv(D.p2[q][1], vy); q ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+      ctx.fillStyle = "#F2C94C"; ctx.fillText("X : CH1 " + fmtV(vx) + "/div", m, H - 3);
+      ctx.fillStyle = "#56CCF2"; ctx.fillText("Y : CH2 " + fmtV(vy) + "/div", m + 150, H - 3);
+      return;
+    }
+    trace(D.p1, PAS[E.v1], "#F2C94C"); trace(D.p2, PAS[E.v2], "#56CCF2");
+    const L = parseFloat(String(E.Lmath).replace(",", ".")) / 1000;
+    if (E.math && E.m === "c" && L > 0) {                              // (L/R) dU_AB/dt, avec la valeur de L proposee par l'etudiant
+      const pente = 4 * E.A * E.f, T = 1 / E.f;
+      trace(D.p1.map(([t]) => [t, L / Rv * (((t % T) + T) % T < T / 2 ? pente : -pente)]), PAS[E.v2], "#FF8FB1", [6, 4]);
+    }
+    const tdiv = D.tot / 10;
     ctx.fillStyle = "#F2C94C"; ctx.fillText("CH1 " + fmtV(PAS[E.v1]) + "/div", m, H - 3);
     ctx.fillStyle = "#56CCF2"; ctx.fillText("CH2 " + fmtV(PAS[E.v2]) + "/div", m + 130, H - 3);
     ctx.fillStyle = "#C9F7A8"; ctx.textAlign = "right"; ctx.fillText((tdiv >= 1e-3 ? vg(tdiv * 1000, 2) + " ms" : vg(tdiv * 1e6, 1) + " µs") + "/div", W - m, H - 3); ctx.textAlign = "left";
+    if (E.curseurs && E.tc !== null) {                                 // curseur de lecture, avec ecart au repere pose par un clic
+      const tc = Math.max(0, Math.min(D.tot, E.tc)), vit = t => t >= 1e-3 ? vg(t * 1000, 3) + " ms" : vg(t * 1e6, 1) + " µs", volt = v => Math.abs(v) >= 1 ? vg(v, 3) + " V" : vg(v * 1000, 2) + " mV";
+      const barre = (t, c) => { ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(Xt(t), m); ctx.lineTo(Xt(t), m + gh); ctx.stroke(); };
+      if (E.ta !== null) barre(E.ta, "rgba(255,143,177,.9)");
+      barre(tc, "rgba(255,255,255,.85)");
+      const lignes = ["t = " + vit(tc), "CH1 " + volt(lireA(D.p1, tc)), "CH2 " + volt(lireA(D.p2, tc))];
+      if (E.ta !== null) lignes.push("Δt = " + vit(Math.abs(tc - E.ta)), "ΔCH2 = " + volt(lireA(D.p2, tc) - lireA(D.p2, E.ta)));
+      const bx = Xt(tc) > W / 2 ? m + 4 : W - m - 154;
+      ctx.fillStyle = "rgba(0,0,0,.65)"; ctx.fillRect(bx, m + 4, 150, 8 + 15 * lignes.length);
+      ctx.fillStyle = "#fff"; ctx.textBaseline = "top"; lignes.forEach((l, q) => ctx.fillText(l, bx + 6, m + 9 + 15 * q));
+    }
   }
   function schema() {
     const ink = css("--ink"), mu = css("--ink-2"), m = E.m;
@@ -767,7 +834,7 @@ const jeu2 = (() => {
     }
     $("#j2-schema").innerHTML = h + "</svg>";
   }
-  function auto() { const fit = a => { const k = PAS.findIndex(p => a / p <= 3.6); return k < 0 ? PAS.length - 1 : k; }; E.v1 = fit(D.a1); E.v2 = fit(D.a2); }
+  function auto() { const fit = a => { const k = PAS.findIndex(p => a / p <= 3.6); return k < 0 ? PAS.length - 1 : k; }; E.v1 = fit(D.a1); E.v2 = fit(D.max2 || D.a2); }
   function calculer(avecAuto) {
     D = donnees(); if (avecAuto) auto();
     segment($("#j2-m"), E.m, v => { E.m = v; E.A = v === "a" ? 1 : 5; calculer(true); });
@@ -776,8 +843,11 @@ const jeu2 = (() => {
     $("#j2-f").value = fVersCurseur(E.f); $("#j2-fv").textContent = (E.f >= 1000 ? vg(E.f / 1000, 3) + " kHz" : vg(E.f, 1) + " Hz");
     $("#j2-A").value = E.A; $("#j2-Av").textContent = vg(E.A, 1) + " V (crête)" + (E.m === "a" ? ", sinusoïdal" : ", triangulaire");
     $("#j2-v1").textContent = fmtV(PAS[E.v1]) + "/div"; $("#j2-v2").textContent = fmtV(PAS[E.v2]) + "/div";
-    schema(); oscillo();
-    $("#j2-aff").innerHTML = lcd("Fréquence", E.f >= 1000 ? vg(E.f / 1000, 3) : vg(E.f, 1), E.f >= 1000 ? "kHz" : "Hz") + lcd("CH1 · amplitude", vg(D.a1, 3), "V") + lcd("CH2 · amplitude", D.a2 >= 1 ? vg(D.a2, 3) : vg(D.a2 * 1000, 2), D.a2 >= 1 ? "V" : "mV");
+    const vue = [E.m, E.C, css("--ink")].join();
+    if ($("#j2-schema").dataset.vue !== vue) { $("#j2-schema").dataset.vue = vue; schema(); }   // schema redessine seulement s'il change
+    oscillo();
+    $("#j2-aff").innerHTML = lcd("Fréquence", E.f >= 1000 ? vg(E.f / 1000, 3) : vg(E.f, 1), E.f >= 1000 ? "kHz" : "Hz") + lcd("CH1 · amplitude", vg(D.a1, 3), "V") + lcd(E.m === "c" ? "CH2 · palier (au milieu)" : "CH2 · amplitude", D.a2 >= 1 ? vg(D.a2, 3) : vg(D.a2 * 1000, 2), D.a2 >= 1 ? "V" : "mV");
+    PLUS.maj2(E, D, BOB, { MM, calculer, oscillo });
     if (MM) MM.verifier();
   }
   const f0 = Cap => 1 / (2 * Math.PI * Math.sqrt(BOB.L * Cap));
@@ -798,32 +868,39 @@ const jeu2 = (() => {
         expl: () => "Ici Lω = " + vg(BOB.L * 2 * Math.PI * E.f, 1) + " Ω et r = " + vg(BOB.r, 1) + " Ω, contre R = 10 000 Ω : la tension aux bornes de la bobine est minuscule devant celle de R." } },
     { titre: "Le montage (c) : L di/dt", consigne: () => "Passez au montage <b>(c)</b> (bobine en bas). Mesurez l'amplitude du créneau U<sub>AC</sub>, puis calculez <b>L = R · U<sub>AC</sub> / (4 A f)</b> et entrez votre valeur : " +
         '<input class="saisie" id="j2-L" type="number" step="0.1" min="0" placeholder="L en mH" value="' + E.saisie + '"> mH',
-      suivi: () => E.m === "c" ? "A = " + vg(E.A, 1) + " V, f = " + vg(E.f, 1) + " Hz, amplitude du créneau : " + vg(D.a2 * 1000, 2) + " mV" : "Passez au montage (c).",
+      suivi: () => E.m === "c" ? "A = " + vg(E.A, 1) + " V, f = " + vg(E.f, 1) + " Hz, palier du créneau (au milieu) : " + vg(D.a2 * 1000, 2) + " mV" : "Passez au montage (c).",
       valider: { label: "Je valide L", test: () => { const L = parseFloat(String(E.saisie).replace(",", ".")) / 1000;
         if (E.m !== "c") return [false, "Il faut le montage (c)."]; if (!(L > 0)) return [false, "Entrez une valeur de L en mH."];
         return Math.abs(L - BOB.L) / BOB.L <= 0.08 ? [true] : [false, "Écart de " + vg(Math.abs(L - BOB.L) / BOB.L * 100, 0) + " % : revoyez la mesure ou le calcul (dU<sub>AB</sub>/dt = 4 A f)."]; } },
       bravo: () => "Bravo : L = " + vg(BOB.L * 1000, 1) + " mH. Avec R ≫ r, i ≈ U<sub>AB</sub>/R, donc U<sub>AC</sub> = r i + L di/dt ≈ (L/R) dU<sub>AB</sub>/dt = ± 4 A f L / R : un <b>créneau</b>. Le léger penchant des paliers, c'est le terme r i." },
     { titre: "Doubler la fréquence", pari: { q: "Au montage (c), si l'on double f sans changer A, l'amplitude du créneau…", o: ["double", "reste la même", "est divisée par 2"], bon: () => 0 },
-      consigne: "Vérifiez-le sur l'écran, puis confirmez.", ok: () => true,
-      bravo: () => { const a = ELEC.faraday(BOB.L, BOB.r, Rv, E.A, E.f, "c", 2, 400), b = ELEC.faraday(BOB.L, BOB.r, Rv, E.A, 2 * E.f, "c", 2, 400), mx = s => Math.max(...s.map(p => Math.abs(p.uac)));
-        return "À " + vg(E.f, 0) + " Hz : " + vg(mx(a) * 1000, 2) + " mV ; à " + vg(2 * E.f, 0) + " Hz : " + vg(mx(b) * 1000, 2) + " mV. La pente du triangle, 4 A f, double avec f : la f.é.m. d'induction est proportionnelle à la <b>vitesse de variation</b> du courant, c'est la loi de Faraday."; } },
+      apresPari: () => { E.m = "c"; E.f5 = E.f > 4000 ? 1000 : E.f; E.f = E.f5; E.A = Math.max(E.A, 1); },
+      consigne: () => "Au montage <b>(c)</b>, partez de <b>f = " + vg(E.f5 || E.f, 1) + " Hz</b>, doublez la fréquence sans toucher à A, comparez le palier, puis confirmez.",
+      suivi: () => E.m === "c" ? "f = " + vg(E.f, 1) + " Hz · palier : " + vg(D.a2 * 1000, 2) + " mV" : "Passez au montage (c).",
+      valider: { label: "J'ai comparé les deux paliers", test: () => E.m !== "c" ? [false, "Il faut le montage (c)."] : Math.abs(E.f / (E.f5 || E.f) - 2) <= 0.03 ? [true] : [false, "Réglez d'abord f = " + vg(2 * (E.f5 || E.f), 1) + " Hz (le double)."] },
+      bravo: () => { const f = E.f5 || E.f / 2, a = ELEC.palier(BOB.L, BOB.r, Rv, E.A, f), b = ELEC.palier(BOB.L, BOB.r, Rv, E.A, 2 * f);
+        return "Palier à " + vg(f, 0) + " Hz : " + vg(a * 1000, 2) + " mV ; à " + vg(2 * f, 0) + " Hz : " + vg(b * 1000, 2) + " mV. La pente du triangle, 4 A f, double avec f : la f.é.m. d'induction est proportionnelle à la <b>vitesse de variation</b> du courant, c'est la loi de Faraday."; } },
   ];
   return { ouvrir: () => {
     if (!E.demarre) {
       E.demarre = true;
-      MM = moteurMissions({ zone: $("#j2-mission"), compteur: $("#j2-compte"), jeu: "jeu-2", missions, recalculer: () => calculer(false), etoiles: n => n >= 5 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0 });
-      const regf = f => { E.f = Math.max(fmin, Math.min(fmax, Math.round(f * 10) / 10)); calculer(false); };
-      $("#j2-f").addEventListener("input", e => regf(curseurVersF(+e.target.value)));
+      MM = moteurMissions({ zone: $("#j2-mission"), compteur: $("#j2-compte"), jeu: "jeu-2", missions, recalculer: () => calculer(false), gagne: planifier(() => calculer(false)), etoiles: n => n >= 5 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0 });
+      const fixer = f => { E.f = Math.max(fmin, Math.min(fmax, Math.round(f * 10) / 10)); };
+      const regf = f => { fixer(f); calculer(false); }, differe = planifier(() => calculer(false));
+      $("#j2-f").addEventListener("input", e => { fixer(curseurVersF(+e.target.value)); differe(); });
       $("#j2-fm").addEventListener("click", () => regf(E.f - 1)); $("#j2-fp").addEventListener("click", () => regf(E.f + 1));
       $("#j2-fm10").addEventListener("click", () => regf(E.f / 1.1)); $("#j2-fp10").addEventListener("click", () => regf(E.f * 1.1));
-      $("#j2-A").addEventListener("input", e => { E.A = +e.target.value; calculer(false); });
+      $("#j2-A").addEventListener("input", e => { E.A = +e.target.value; differe(); });
+      const tempsAu = ev => { const b = $("#j2-osc canvas").getBoundingClientRect(); return (ev.clientX - b.left - 8) / (b.width - 16) * D.tot; };
+      const dessiner = planifier(oscillo);
+      $("#j2-osc canvas").addEventListener("pointermove", ev => { if (E.curseurs && !E.xy) { E.tc = tempsAu(ev); dessiner(); } });
+      $("#j2-osc canvas").addEventListener("pointerdown", ev => { if (E.curseurs && !E.xy) { E.tc = tempsAu(ev); E.ta = E.tc; dessiner(); } });
       [["j2-v1m", "v1", -1], ["j2-v1p", "v1", 1], ["j2-v2m", "v2", -1], ["j2-v2p", "v2", 1]].forEach(([id, k, d]) => $("#" + id).addEventListener("click", () => { E[k] = Math.max(0, Math.min(PAS.length - 1, E[k] + d)); calculer(false); }));
       $("#j2-auto").addEventListener("click", () => calculer(true));
       $("#j2-mission").addEventListener("input", e => { if (e.target.id === "j2-L") E.saisie = e.target.value; });
-      addEventListener("resize", () => { if (!$("#jeu-2").hidden) oscillo(); });
       E.A = 1; calculer(true); MM.entrer(0);
     } else { calculer(false); MM.afficher(); }
-  } };
+  }, redessiner: () => calculer(false) };
 })();
 
 /* ---------- SIMULATION 3 : les spheres conductrices ---------- */
@@ -860,6 +937,7 @@ const jeu3 = (() => {
       points: L.map(p => ({ x: p.U, y: p.dV, c: p.faux ? css("--red") : css("--green"), r: 5, croix: p.faux })) });
     $("#j3-res").innerHTML = [["Pente m = Σxy/Σx²", a.n ? vg(a.m, 4) + " V/kV" : "—"], ["C mesurée = C<sub>A</sub>·m", a.n ? vg(a.Cexp * 1e12, 2) + " pF" : "—"], ["C théorique", vg(a.Cth * 1e12, 2) + " pF"], ["Erreur relative", a.n ? vg(a.err * 100, 0) + " %" : "—"]]
       .map(([l, v]) => '<div class="stat"><div class="l">' + l + '</div><div class="v" style="font-size:15px">' + v + "</div></div>").join("");
+    PLUS.maj3(E);
     if (MM) MM.verifier();
   }
   const msg = (ok, t) => { $("#j3-msg").innerHTML = '<div class="retour-msg ' + (ok ? "ok" : "ko") + '" style="margin-top:8px">' + t + "</div>"; };
@@ -887,7 +965,8 @@ const jeu3 = (() => {
     if (!E.demarre) {
       E.demarre = true;
       MM = moteurMissions({ zone: $("#j3-mission"), compteur: $("#j3-compte"), jeu: "jeu-3", missions, recalculer: calculer, etoiles: n => n >= 5 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0 });
-      $("#j3-U").addEventListener("input", e => { E.U = +e.target.value; calculer(); });
+      const differe = planifier(calculer);
+      $("#j3-U").addEventListener("input", e => { E.U = +e.target.value; differe(); });
       $("#j3-ch").addEventListener("click", () => { E.charge = E.U; msg(true, "⚡ Sphère chargée sous " + vg(E.U, 1) + " kV (contact 10 à 15 s). Éloignez-la, puis mesurez."); calculer(); });
       $("#j3-me").addEventListener("click", () => {
         if (E.charge === null) { msg(false, "La sphère n'est pas chargée : commencez par l'étape 1."); return; }
@@ -899,10 +978,9 @@ const jeu3 = (() => {
       });
       $("#j3-ra").addEventListener("click", () => { E.zero = true; E.ecran = 0; E.charge = null; msg(true, "🔄 Sphère déchargée par le câble de terre, amplificateur remis à zéro."); calculer(); });
       $("#j3-eff").addEventListener("click", () => { E.rel[E.o] = []; calculer(); });
-      addEventListener("resize", () => { if (!$("#jeu-3").hidden) calculer(); });
       MM.entrer(0);
     } else { calculer(); MM.afficher(); }
-  } };
+  }, redessiner: () => calculer() };
 })();
 
 const JEUX = { "jeu-1": jeu1, "jeu-2": jeu2, "jeu-3": jeu3 };

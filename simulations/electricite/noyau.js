@@ -22,7 +22,8 @@
     const I2p = Z2p ? div(E1, Z2p) : C(0), I2 = mod(I2p) / a, E2 = mod(E1) * a;
     const V2 = charge ? I2 * charge : E2 * 1;                                           // a vide : V2 = E2
     const P1 = V1 * I1.re, P2 = charge ? V2 * I2 : 0, PJ = TR.r1 * mod(I1) ** 2 + TR.r2 * I2 * I2, Pf = mod(E1) ** 2 / TR.Rf;
-    return { V1, I1: mod(I1), V2, I2, P1, P2, PJ, Pf, I1c: I1, cosphi: I1.re / mod(I1) };
+    const V2c = charge ? mul(I2p, C(charge / a)) : mul(E1, C(a));                         // secondaire (valeurs reelles, non ramenees)
+    return { V1, I1: mod(I1), V2, I2, P1, P2, PJ, Pf, I1c: I1, E1c: E1, I2pc: I2p, Imc: sub(I1, I2p), V2c, a, cosphi: I1.re / mod(I1) };
   }
   // methode des trois voltmetres : generateur V (efficace) en serie avec r ; on cherche V1 tel que |V1 + r I1| = V
   function troisVoltmetres(V, r, charge) {
@@ -39,20 +40,38 @@
   }
   // signal triangulaire d'amplitude A (crete) et de frequence f ; circuit serie R - (L, r)
   const triangle = (t, A, f) => { const x = ((t * f) % 1 + 1) % 1; return x < 0.5 ? A * (-1 + 4 * x) : A * (3 - 4 * x); };
-  // integration de L di/dt + (R + r) i = u(t) sur plusieurs periodes ; montage "b" : U_AC aux bornes de R, "c" : aux bornes de la bobine
+  // regime permanent EXACT de L di/dt + Rt i = u(t), u triangulaire a alternances symetriques : i(t + T/2) = - i(t).
+  // Sur la demi-periode montante (u = -A + k t, k = 4 A f) : i = u/Rt - k tau/Rt + B exp(-t/tau), tau = L/Rt.
+  function courantTriangle(L, Rt, A, f) {
+    const T = 1 / f, tau = L / Rt, k = 4 * A * f, B = 2 * k * tau / (Rt * (1 + Math.exp(-T / (2 * tau))));
+    return t => {
+      let x = ((t % T) + T) % T, s = 1;
+      if (x >= T / 2) { x -= T / 2; s = -1; }
+      return s * ((-A + k * x - k * tau) / Rt + B * Math.exp(-x / tau));
+    };
+  }
+  // circuit serie R - (L, r) : montage "b" : U_AC aux bornes de R, "c" : aux bornes de la bobine
   function faraday(L, r, R, A, f, montage, nPer, nPts) {
     nPer = nPer || 2; nPts = nPts || 800;
-    const T = 1 / f, sous = 40, dt = T / (nPts / nPer) / sous, tot = (nPer + 3) * T;
-    let i = 0, t = 0; const out = [];
-    const d = (tt, ii) => (triangle(tt, A, f) - (R + r) * ii) / L;
-    while (t < tot - 1e-15) {
-      for (let s = 0; s < sous; s++) {
-        const k1 = d(t, i), k2 = d(t + dt / 2, i + dt / 2 * k1), k3 = d(t + dt / 2, i + dt / 2 * k2), k4 = d(t + dt, i + dt * k3);
-        i += dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4); t += dt;
-      }
-      if (t >= 3 * T - 1e-12) { const u = triangle(t, A, f); out.push({ t: t - 3 * T, u, uac: montage === "b" ? R * i : u - R * i }); }
+    const i = courantTriangle(L, R + r, A, f), dt = nPer / f / nPts, out = new Array(nPts + 1);
+    for (let n = 0; n <= nPts; n++) {
+      const t = n * dt, u = triangle(t, A, f), ri = R * i(t);
+      out[n] = { t, u, uac: montage === "b" ? ri : u - ri };
     }
     return out;
+  }
+  // amplitude du creneau au montage (c) : tension de la bobine au MILIEU du palier (u = 0), la ou le terme r i est negligeable.
+  // (Le maximum de |U_AC| contient r i en plus et fausse L = R U / (4 A f).)
+  const palier = (L, r, R, A, f) => Math.abs(R * courantTriangle(L, R + r, A, f)(0.25 / f));
+  // courbe de resonance U_C(f) et largeur de bande a -3 dB (U_max / racine(2)) par dichotomie
+  function resonance(L, r, Cap, E) {
+    const u = f => rlc(L, r, Cap, f, E).UC, f0 = 1 / (2 * Math.PI * Math.sqrt(L * Cap));
+    let a = f0 * 0.5, b = f0 * 1.5;                                                        // maximum (section doree)
+    for (let n = 0; n < 60; n++) { const c = b - 0.618034 * (b - a), d = a + 0.618034 * (b - a); if (u(c) > u(d)) b = d; else a = c; }
+    const fm = (a + b) / 2, seuil = u(fm) / Math.SQRT2;
+    const bord = (x, y) => { for (let n = 0; n < 60; n++) { const m = (x + y) / 2; if (u(m) > seuil) y = m; else x = m; } return (x + y) / 2; };
+    const f1 = bord(f0 * 0.05, fm), f2 = bord(f0 * 4, fm);
+    return { f0, fm, Umax: u(fm), f1, f2, df: f2 - f1, Q: fm / (f2 - f1) };
   }
 
   /* ================= 3) Spheres et condensateur spherique ================= */
@@ -70,9 +89,40 @@
   // pente des moindres carres d'une droite y = m x passant par l'origine : m = somme(x y) / somme(x^2)
   const pente = pts => pts.reduce((s, p) => s + p[0] * p[1], 0) / pts.reduce((s, p) => s + p[0] * p[0], 0);
 
+  /* ================= Statistiques (chapitre « incertitudes » du manuel) ================= */
+  // moyenne, ecart-type experimental (type A) et incertitude-type sur la moyenne
+  function stats(v) {
+    const n = v.length; if (!n) return { n: 0 };
+    const moy = v.reduce((s, x) => s + x, 0) / n, s = n > 1 ? Math.sqrt(v.reduce((t, x) => t + (x - moy) ** 2, 0) / (n - 1)) : 0;
+    return { n, moy, s, u: s / Math.sqrt(n) };
+  }
+  // droite y = m x par l'origine, avec l'incertitude-type sur la pente (residus)
+  function regOrigine(pts) {
+    const n = pts.length, sxx = pts.reduce((s, p) => s + p[0] * p[0], 0); if (!n || !sxx) return { n: 0 };
+    const m = pente(pts), sr = pts.reduce((s, p) => s + (p[1] - m * p[0]) ** 2, 0);
+    return { n, m, um: n > 1 ? Math.sqrt(sr / (n - 1) / sxx) : NaN };
+  }
+  // droite y = a x + b (au moins deux abscisses distinctes)
+  function regAffine(pts) {
+    const n = pts.length; if (n < 2) return null;
+    const mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+    const sxx = pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0); if (!sxx) return null;
+    const a = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / sxx;
+    return { a, b: my - a * mx };
+  }
+  // champ E (V/m) et potentiel V (volts) a la distance r du centre ; sphere isolee ou condensateur (armature externe a la terre)
+  function champ(o, UkV, r) {
+    const U = UkV * 1000;
+    if (!o.R1) return r < o.R ? { E: 0, V: U } : { E: U * o.R / (r * r), V: U * o.R / r };
+    if (r < o.R1) return { E: 0, V: U };
+    if (r > o.R2) return { E: 0, V: 0 };
+    const k = U * o.R1 / (o.R2 - o.R1);
+    return { E: k * o.R2 / (r * r), V: k * (o.R2 / r - 1) };
+  }
+
   // gaussienne (Box-Muller) pour le bruit de mesure
   function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
-  const api = { TR, transfo, troisVoltmetres, rlc, triangle, faraday, EPS0, CA, OBJETS, capaTheo, lecture, pente, gauss };
+  const api = { TR, transfo, troisVoltmetres, rlc, triangle, courantTriangle, faraday, palier, resonance, EPS0, CA, OBJETS, capaTheo, lecture, pente, stats, regOrigine, regAffine, champ, gauss };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else racine.ELEC = api;
 })(this);
