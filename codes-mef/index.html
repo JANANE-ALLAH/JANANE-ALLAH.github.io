@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codes MATLAB — Méthode des éléments finis, du débutant à l’expert</title>
+<meta name="description" content="Codes MATLAB du livre « Méthode des éléments finis — du débutant à l’expert » de Dr. Mohamed JANANE ALLAH : un script par chapitre, une petite bibliothèque d’éléments finis et des contrôles automatiques.">
+<style>
+  :root { --nuit:#050912; --ambre:#f7b32b; --ivoire:#fff3df; --texte:#1c2230; --gris:#5b6475; --filet:#d9dde6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--texte); background:#fff; }
+  header { background:var(--nuit); color:var(--ivoire); padding:48px 20px 40px; border-bottom:4px solid var(--ambre); }
+  header .in, main { max-width:880px; margin:0 auto; }
+  header p.tag { margin:0 0 10px; letter-spacing:.28em; font-size:12px; font-weight:600; color:var(--ambre); text-transform:uppercase; }
+  header h1 { margin:0; font-size:clamp(28px,5vw,44px); line-height:1.12; font-weight:800; }
+  header h1 span { color:var(--ambre); }
+  header p.sous { margin:14px 0 0; font-size:19px; font-style:italic; color:#f0e3cc; }
+  main { padding:32px 20px 64px; }
+  h2 { margin:2.2em 0 .5em; font-size:24px; line-height:1.25; }
+  h2::after { content:""; display:block; width:56px; height:3px; margin-top:8px; background:var(--ambre); }
+  a { color:#0b5cad; }
+  .telecharger { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin:8px 0 6px; padding:20px; border:1px solid var(--filet); border-left:5px solid var(--ambre); border-radius:6px; background:#fbfaf6; }
+  .bouton { display:inline-block; padding:12px 22px; border-radius:6px; background:var(--nuit); color:var(--ivoire); font-weight:700; text-decoration:none; }
+  .bouton:hover { background:#16203a; }
+  .detail { font-size:14px; color:var(--gris); }
+  code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size:.92em; }
+  code { background:#f1f3f7; padding:.1em .35em; border-radius:3px; }
+  pre { background:#0e1424; color:#eef1f8; padding:14px 16px; border-radius:6px; overflow-x:auto; line-height:1.5; }
+  pre code { background:none; padding:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--filet); vertical-align:top; }
+  th { background:#f3f4f8; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--gris); }
+  td:first-child { width:4.5em; font-variant-numeric: tabular-nums; }
+  .note { padding:12px 16px; border-radius:6px; background:#fff7e3; border:1px solid #f0d99b; font-size:15px; }
+  footer { border-top:1px solid var(--filet); padding:24px 20px 48px; font-size:14px; color:var(--gris); text-align:center; }
+  @media print { header { background:#fff; color:#000; } .bouton { border:1px solid #000; color:#000; background:#fff; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <p class="tag">Codes MATLAB du livre</p>
+    <h1>Méthode des <span>éléments finis</span></h1>
+    <p class="sous">du débutant à l’expert — par Dr. Mohamed JANANE ALLAH</p>
+  </div>
+</header>
+<main>
+
+<p>Cette page réunit les codes MATLAB du livre : un script par chapitre, une petite bibliothèque d’éléments finis réutilisée à partir du chapitre 10, et un fichier de contrôles automatiques. Chaque chapitre du livre donne son exemple chiffré, et le script correspondant le refait.</p>
+
+<h2>Télécharger</h2>
+<div class="telecharger">
+  <a class="bouton" href="codes_MEF_acces_lecteurs.zip" download>Télécharger l’archive des codes</a>
+  <div class="detail">2,6 Mo · 247 fichiers · version du 19 décembre 2026<br>
+  Empreinte SHA-256 : <code>e3ddad7f42a0382bbb9ec901d7f8cbe8f5feafc0a35658752fe9f4f8490a67d3</code></div>
+</div>
+<p class="note"><strong>L’archive est chiffrée (AES-256) et réservée aux lecteurs du livre.</strong> Pour l’ouvrir, il faut la <strong>clé d’accès imprimée sur la dernière page du livre</strong>. Ouvrez-la avec <a href="https://www.7-zip.org/">7-Zip</a> (Windows, gratuit), WinRAR ou Keka (macOS) : l’Explorateur Windows, l’outil d’archives de macOS et la commande <code>unzip</code> de MATLAB ne savent pas lire ce format chiffré. Saisissez la clé avec ses tirets, en majuscules.</p>
+<p class="detail">L’archive contient un dossier <code>codes_MEF/</code>. Les figures et fichiers de données qu’il contient sont ceux que les scripts produisent.</p>
+
+<h2>Ce qu’il faut</h2>
+<ul>
+  <li><strong>MATLAB.</strong> Les chiffres du livre ont été obtenus avec MATLAB R2021a sous Windows. Une analyse du code par MATLAB R2021a n’y trouve aucune dépendance à un toolbox : le MATLAB de base suffit. Les autres versions de MATLAB et Octave n’ont pas été essayées.</li>
+  <li>Aucune connaissance de MATLAB au-delà des matrices et des boucles n’est nécessaire pour suivre le livre.</li>
+</ul>
+
+<h2>Lancer un chapitre</h2>
+<ol>
+  <li>Dans MATLAB, choisissez comme dossier courant le dossier du chapitre : <code>codes_MEF/</code> pour les chapitres 1 à 9 et le laboratoire du chapitre 8, <code>codes_MEF/mef/</code> pour les chapitres 10 à 23.</li>
+  <li>Tapez le nom du script, sans l’extension.</li>
+</ol>
+<pre><code>cd codes_MEF/mef
+chapitre_12</code></pre>
+<p>Les résultats s’affichent dans la fenêtre de commandes ; les scripts des chapitres 10 à 22 enregistrent leurs figures et leurs données dans le dossier <code>figures/</code> du dossier courant, en écrasant les fichiers de même nom.</p>
+
+<h2>Les scripts, chapitre par chapitre</h2>
+<table>
+<thead><tr><th>Chap.</th><th>Titre</th><th>Script</th><th>Durée</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Modéliser et simuler</td><td><code>chapitre_01.m</code></td><td>moins de 10 s</td></tr>
+<tr><td>2</td><td>Calcul numérique</td><td><code>chapitre_02.m</code></td><td>moins de 10 s</td></tr>
+<tr><td>3</td><td>Premiers éléments</td><td><code>chapitre_03.m</code></td><td>moins de 10 s</td></tr>
+<tr><td>4</td><td>Forme faible</td><td><code>chapitre_04.m</code></td><td>moins de 10 s</td></tr>
+<tr><td>5</td><td>Démarche 1D</td><td><code>chapitre_05.m</code></td><td>moins de 10 s</td></tr>
+<tr><td>6</td><td>Élément de référence</td><td><code>chapitre_06.m</code></td><td>moins de 10 s</td></tr>
+<tr><td>7</td><td>Familles d’éléments</td><td><code>chapitre_07.m</code></td><td>moins de 10 s</td></tr>
+<tr><td>8</td><td>Intégration numérique</td><td><code>chapitre_08.m</code></td><td>moins de 10 s</td></tr>
+<tr><td>8</td><td>Laboratoire Q4, Q8, Q9</td><td><code>labo_08.m</code></td><td>environ 45 s</td></tr>
+<tr><td>9</td><td>Convergence et erreurs</td><td><code>chapitre_09.m</code></td><td>environ 1 min</td></tr>
+<tr><td>10</td><td>Son code en MATLAB</td><td><code>mef/chapitre_10.m</code></td><td>environ 1 min</td></tr>
+<tr><td>11</td><td>Systèmes linéaires</td><td><code>mef/chapitre_11.m</code></td><td>environ 40 s</td></tr>
+<tr><td>12</td><td>Élasticité, réservoir</td><td><code>mef/chapitre_12.m</code></td><td>environ 1 min</td></tr>
+<tr><td>13</td><td>Poutres, plaques, coques</td><td><code>mef/chapitre_13.m</code></td><td>environ 15 s</td></tr>
+<tr><td>14</td><td>Dynamique, aube</td><td><code>mef/chapitre_14.m</code></td><td>environ 50 s</td></tr>
+<tr><td>15</td><td>Conduction, démarrage</td><td><code>mef/chapitre_15.m</code></td><td>environ 2 min</td></tr>
+<tr><td>16</td><td>Convection, échangeur</td><td><code>mef/chapitre_16.m</code></td><td>environ 4 min</td></tr>
+<tr><td>17</td><td>Incompressible, obstacle</td><td><code>mef/chapitre_17.m</code></td><td>environ 5 min</td></tr>
+<tr><td>18</td><td>Non-linéaire, boulon</td><td><code>mef/chapitre_18.m</code></td><td>environ 17 min</td></tr>
+<tr><td>19</td><td>Multiphysique, fatigue</td><td><code>mef/chapitre_19.m</code></td><td>environ 4 min</td></tr>
+<tr><td>20</td><td>Vérification, validation</td><td><code>mef/chapitre_20.m</code></td><td>environ 18 min</td></tr>
+<tr><td>21</td><td>Erreur, adaptatif, HPC</td><td><code>mef/chapitre_21.m</code></td><td>environ 4 min</td></tr>
+<tr><td>22</td><td>Ouvertures</td><td><code>mef/chapitre_22.m</code></td><td>environ 4 min</td></tr>
+<tr><td>23</td><td>IA et éléments finis</td><td><code>mef/chapitre_23.m</code></td><td>environ 2 min</td></tr>
+<tr><td>—</td><td>Contrôles automatiques de la bibliothèque</td><td><code>mef/tests_mef.m</code></td><td>environ 15 s</td></tr>
+</tbody>
+</table>
+<p class="detail">Durées mesurées en décembre 2026 sur un poste Windows de 8 cœurs et 31 Go de mémoire, MATLAB R2021a. Elles varient d’une machine à l’autre ; les chapitres 18 et 20 sont les plus longs.</p>
+
+<h2>La bibliothèque et les contrôles</h2>
+<p>Le dossier <code>codes_MEF/mef/</code> contient la bibliothèque réutilisée à partir du chapitre 10 : maillage, assemblage, éléments, solveurs, méthode asymptotique numérique, estimateurs d’erreur, etc. Avant de modifier une de ses fonctions, lancez <code>tests_mef</code>. Ce fichier regroupe des contrôles automatiques (éléments sur maillage distordu, solveurs comparés à l’opérateur <code>\</code>, dynamique, conduction, non-linéaire, MAN) et affiche « tous les controles sont passes » quand tout va bien. Relancez-le après chaque modification.</p>
+
+<h2>Si MATLAB se ferme brutalement</h2>
+<div class="note">Lors des essais, MATLAB s’est parfois fermé brutalement, en général à la fin de scripts qui tracent des figures (chapitres 16 à 19 et 22), après avoir affiché tous ses résultats. Regardez les sorties avant de conclure à une erreur. Lancer MATLAB avec l’option <code>-softwareopengl</code> réduit ces arrêts sans les supprimer ; la cause n’a pas été établie.</div>
+
+<h2>Licence</h2>
+<p>Les codes sont fournis avec une licence d’utilisation réservée aux lecteurs du livre, © 2027 Dr. Mohamed JANANE ALLAH. Elle permet d’exécuter, de lire, de modifier et de réutiliser les codes pour votre étude, votre enseignement et vos travaux, mais interdit de les redistribuer, de les publier en ligne, de les vendre ou de communiquer la clé d’accès à une personne qui n’a pas acquis le livre. Le texte complet est dans le fichier <code>codes_MEF/LICENSE</code> de l’archive. Le texte et les figures du livre restent soumis à tous droits réservés.</p>
+
+<h2>Avertissement</h2>
+<p>Les méthodes et les codes sont donnés à des fins d’enseignement. Ils ne remplacent ni les normes en vigueur, ni les données des fabricants, ni la validation d’un modèle par l’essai.</p>
+
+<h2>Citer le livre</h2>
+<p>Dr. Mohamed JANANE ALLAH, <em>Méthode des éléments finis — du débutant à l’expert</em>, édition de l’auteur, 2027.</p>
+<p>Autres travaux de l’auteur : <a href="https://janane-allah.github.io/publications/">publications</a>.</p>
+
+</main>
+<footer>Codes MATLAB du livre « Méthode des éléments finis — du débutant à l’expert » · Édition de l’auteur · 2027</footer>
+</body>
+</html>
