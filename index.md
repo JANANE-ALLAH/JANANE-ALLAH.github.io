@@ -101,6 +101,19 @@ J'interviens également comme **enseignant vacataire** à l'[ENSAM Casablanca](h
 
   <div class="pub-item featured">
     <div class="pub-left">
+      <span class="pub-year">2027</span>
+      <span class="pub-q" style="background:#7c3aed;color:#fff;">Book</span>
+    </div>
+    <div class="pub-right">
+      <h4>Méthode des éléments finis : du débutant à l'expert</h4>
+      <p class="pub-venue">Livre · Français · codes MATLAB pour les lecteurs</p>
+      <p class="pub-auth"><strong>M. Janane Allah</strong></p>
+      <a href="https://a.co/d/0cVRuO6Z" target="_blank" rel="noopener" class="pub-read">Amazon →</a>
+    </div>
+  </div>
+
+  <div class="pub-item featured">
+    <div class="pub-left">
       <span class="pub-year">2026</span>
       <span class="pub-q" style="background:#7c3aed;color:#fff;">Book</span>
     </div>
@@ -262,6 +275,11 @@ J'interviens également comme **enseignant vacataire** à l'[ENSAM Casablanca](h
 ## Actualités
 
 <div class="news-feed">
+  <div class="news-row">
+    <span class="news-dot green"></span>
+    <span class="news-tag">Déc. 2026</span>
+    <span class="news-text"><strong>📘 Livre</strong> : <em>Méthode des éléments finis : du débutant à l'expert</em>, avec un script MATLAB par chapitre — <a href="https://a.co/d/0cVRuO6Z" target="_blank" rel="noopener">voir sur Amazon</a>.</span>
+  </div>
   <div class="news-row">
     <span class="news-dot green"></span>
     <span class="news-tag">Déc. 2026</span>

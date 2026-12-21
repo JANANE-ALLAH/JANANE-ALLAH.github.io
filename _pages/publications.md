@@ -340,6 +340,28 @@ toc_label: "Sections"
   </div>
 </div>
 
+<div class="pub-full book" id="livre-elements-finis">
+  <div class="pub-ribbon book-r">Livre</div>
+  <div class="pub-content">
+    <div class="pub-top-row">
+      <span class="pub-ref">[L2]</span>
+      <span class="pub-venue-full">Livre · Français · Amazon</span>
+      <span class="pub-year-pill">2027</span>
+    </div>
+    <h3>Méthode des éléments finis : du débutant à l'expert</h3>
+    <p class="pub-auth-full"><strong>Mohamed JANANE ALLAH</strong></p>
+    <div class="pub-abstract-box">
+      <strong>Résumé :</strong> Manuel de méthode des éléments finis avec MATLAB, écrit pour le débutant comme pour l'expert. De la modélisation et de la forme faible à l'écriture de son propre code, puis l'élément de référence, l'intégration numérique, la convergence, l'élasticité, les poutres, plaques et coques, la dynamique, la conduction et la convection, l'écoulement incompressible, le non-linéaire, le multiphysique et la fatigue, la vérification et la validation, l'estimation d'erreur et le maillage adaptatif, le calcul haute performance et l'intelligence artificielle appliquée aux éléments finis. Chaque chapitre a son exemple chiffré et son script MATLAB ; les codes, avec une petite bibliothèque d'éléments finis et ses contrôles automatiques, sont réservés aux lecteurs.
+    </div>
+    <div class="pub-kw-row">
+      <span>Éléments finis</span><span>MATLAB</span><span>Forme faible</span><span>Poutres · plaques · coques</span><span>Dynamique</span><span>Non-linéaire</span><span>Vérification et validation</span>
+    </div>
+    <div class="pub-links-row">
+      <a href="https://a.co/d/0cVRuO6Z" target="_blank" rel="noopener" class="pub-btn">📘 Voir le livre sur Amazon</a>
+    </div>
+  </div>
+</div>
+
 ---
 
 ## Chapitre de Livre
