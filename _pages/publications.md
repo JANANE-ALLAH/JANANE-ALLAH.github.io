@@ -315,6 +315,33 @@ toc_label: "Sections"
 
 ---
 
+## Livre
+
+<div class="pub-full book" id="livre-vibrations">
+  <div class="pub-ribbon book-r">Livre</div>
+  <div class="pub-content">
+    <div class="pub-top-row">
+      <span class="pub-ref">[L1]</span>
+      <span class="pub-venue-full">Livre broché · Français · 149 pages · Amazon.fr</span>
+      <span class="pub-year-pill">2026</span>
+    </div>
+    <a href="https://www.amazon.fr/dp/B0HX2WDR19" target="_blank" rel="noopener"><img src="/images/livre-vibrations-structures.jpg" alt="Couverture du livre Vibrations des structures : du débutant à l'expert" width="150" style="float:right;margin:0 0 .6rem 1rem;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.25)"></a>
+    <h3>Vibrations des structures : Du débutant à l'expert</h3>
+    <p class="pub-auth-full"><strong>Mohamed JANANE ALLAH</strong></p>
+    <div class="pub-abstract-box">
+      <strong>Résumé :</strong> Manuel de vibrations, de la masse et du ressort jusqu'à la plaque poreuse à gradient de propriétés, écrit pour le débutant comme pour l'expert. Vingt-deux chapitres avec exercices corrigés, rappels de cours et programmes MATLAB : oscillateur à un degré de liberté, systèmes à plusieurs degrés de liberté et milieux continus, matériaux à gradient de propriétés et porosité, méthode des éléments finis en dynamique, vibrations non linéaires et méthode asymptotique numérique, vibrations aléatoires, résonance d'une plaque comparée à un logiciel industriel. Pour les étudiants en mécanique et en génie civil, les doctorants et les ingénieurs de bureaux d'études.
+    </div>
+    <div class="pub-kw-row">
+      <span>Vibrations</span><span>Structures</span><span>MATLAB</span><span>Éléments finis</span><span>FGM · porosité</span><span>Vibrations non linéaires</span><span>Vibrations aléatoires</span>
+    </div>
+    <div class="pub-links-row">
+      <a href="https://www.amazon.fr/dp/B0HX2WDR19" target="_blank" rel="noopener" class="pub-btn">📘 Voir le livre sur Amazon.fr</a>
+    </div>
+  </div>
+</div>
+
+---
+
 ## Chapitre de Livre
 
 <div class="pub-full book" id="c1">

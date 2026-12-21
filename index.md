@@ -102,6 +102,19 @@ J'interviens également comme **enseignant vacataire** à l'[ENSAM Casablanca](h
   <div class="pub-item featured">
     <div class="pub-left">
       <span class="pub-year">2026</span>
+      <span class="pub-q" style="background:#7c3aed;color:#fff;">Book</span>
+    </div>
+    <div class="pub-right">
+      <h4>Vibrations des structures : Du débutant à l'expert</h4>
+      <p class="pub-venue">Livre broché · 149 pages · Français</p>
+      <p class="pub-auth"><strong>M. Janane Allah</strong></p>
+      <a href="https://www.amazon.fr/dp/B0HX2WDR19" target="_blank" rel="noopener" class="pub-read">Amazon.fr →</a>
+    </div>
+  </div>
+
+  <div class="pub-item featured">
+    <div class="pub-left">
+      <span class="pub-year">2026</span>
       <span class="pub-q q1">Q1</span>
     </div>
     <div class="pub-right">
@@ -249,6 +262,11 @@ J'interviens également comme **enseignant vacataire** à l'[ENSAM Casablanca](h
 ## Actualités
 
 <div class="news-feed">
+  <div class="news-row">
+    <span class="news-dot green"></span>
+    <span class="news-tag">Déc. 2026</span>
+    <span class="news-text"><strong>📘 Nouveau livre</strong> : <em>Vibrations des structures : Du débutant à l'expert</em>, vingt-deux chapitres avec exercices corrigés et programmes MATLAB — <a href="https://www.amazon.fr/dp/B0HX2WDR19" target="_blank" rel="noopener">voir sur Amazon.fr</a>.</span>
+  </div>
   <div class="news-row">
     <span class="news-dot blue"></span>
     <span class="news-tag">Nov. 2026</span>
