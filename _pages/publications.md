@@ -362,6 +362,29 @@ toc_label: "Sections"
   </div>
 </div>
 
+<div class="pub-full book" id="livre-methodes-numeriques">
+  <div class="pub-ribbon book-r">Livre</div>
+  <div class="pub-content">
+    <div class="pub-top-row">
+      <span class="pub-ref">[L3]</span>
+      <span class="pub-venue-full">Livre broché et Kindle · Amazon.fr</span>
+      <span class="pub-year-pill">2026</span>
+    </div>
+    <h3>Méthodes numériques pour l'ingénieur : Du débutant à l'ingénieur de bureau d'études</h3>
+    <p class="pub-auth-full"><strong>Mohamed JANANE ALLAH</strong></p>
+    <div class="pub-abstract-box">
+      <strong>Présentation :</strong> Livre de méthodes numériques destiné à l'ingénieur, du débutant à l'ingénieur de bureau d'études. Disponible en version brochée et en version Kindle.
+    </div>
+    <div class="pub-kw-row">
+      <span>Méthodes numériques</span><span>Ingénieur</span><span>Bureau d'études</span>
+    </div>
+    <div class="pub-links-row">
+      <a href="https://www.amazon.fr/dp/B0HX9Q97WY" target="_blank" rel="noopener" class="pub-btn">📘 Version brochée sur Amazon.fr</a>
+      <a href="https://www.amazon.fr/dp/B0HX7N8Y5W" target="_blank" rel="noopener" class="pub-btn">📲 Version Kindle sur Amazon.fr</a>
+    </div>
+  </div>
+</div>
+
 ---
 
 ## Chapitre de Livre

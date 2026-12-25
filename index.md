@@ -128,6 +128,19 @@ J'interviens également comme **enseignant vacataire** à l'[ENSAM Casablanca](h
   <div class="pub-item featured">
     <div class="pub-left">
       <span class="pub-year">2026</span>
+      <span class="pub-q" style="background:#7c3aed;color:#fff;">Book</span>
+    </div>
+    <div class="pub-right">
+      <h4>Méthodes numériques pour l'ingénieur : Du débutant à l'ingénieur de bureau d'études</h4>
+      <p class="pub-venue">Livre broché et Kindle</p>
+      <p class="pub-auth"><strong>M. Janane Allah</strong></p>
+      <a href="https://www.amazon.fr/dp/B0HX9Q97WY" target="_blank" rel="noopener" class="pub-read">Broché →</a> · <a href="https://www.amazon.fr/dp/B0HX7N8Y5W" target="_blank" rel="noopener" class="pub-read">Kindle →</a>
+    </div>
+  </div>
+
+  <div class="pub-item featured">
+    <div class="pub-left">
+      <span class="pub-year">2026</span>
       <span class="pub-q q1">Q1</span>
     </div>
     <div class="pub-right">
@@ -275,6 +288,11 @@ J'interviens également comme **enseignant vacataire** à l'[ENSAM Casablanca](h
 ## Actualités
 
 <div class="news-feed">
+  <div class="news-row">
+    <span class="news-dot green"></span>
+    <span class="news-tag">Déc. 2026</span>
+    <span class="news-text"><strong>📘 Livre</strong> : <em>Méthodes numériques pour l'ingénieur : Du débutant à l'ingénieur de bureau d'études</em> — <a href="https://www.amazon.fr/dp/B0HX9Q97WY" target="_blank" rel="noopener">broché</a> et <a href="https://www.amazon.fr/dp/B0HX7N8Y5W" target="_blank" rel="noopener">Kindle</a> sur Amazon.fr.</span>
+  </div>
   <div class="news-row">
     <span class="news-dot green"></span>
     <span class="news-tag">Déc. 2026</span>
